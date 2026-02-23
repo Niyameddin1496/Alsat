@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BazarAZ — Alış & Satış Platformu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --card: #1a1a24;
+      --border: #2a2a38;
+      --accent: #ff5733;
+      --accent2: #ffb300;
+      --text: #f0f0f5;
+      --muted: #888899;
+      --green: #00e676;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem; height: 64px;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.5rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-btns { display: flex; gap: 0.75rem; align-items: center; }
+
+    .btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #e04a28; transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255,87,51,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,87,51,0.1);
+      border: 1px solid rgba(255,87,51,0.25);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem; color: var(--accent);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '🔥'; }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    h1 em { color: var(--accent); font-style: normal; }
+
+    .hero p {
+      color: var(--muted); max-width: 520px;
+      margin: 0 auto 2.5rem;
+      font-size: 1.05rem; line-height: 1.6;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-lg { padding: 0.8rem 2rem; font-size: 1rem; border-radius: 10px; }
+
+    .hero-stats {
+      display: flex; justify-content: center; gap: 3rem;
+      margin-top: 4rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--text);
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label { color: var(--muted); font-size: 0.8rem; margin-top: 0.25rem; }
+
+    /* SEARCH */
+    .search-section { padding: 2rem; max-width: 700px; margin: 0 auto; }
+    .search-box {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .search-box:focus-within { border-color: var(--accent); }
+    .search-box input {
+      flex: 1; padding: 1rem 1.25rem;
+      background: transparent; border: none; outline: none;
+      color: var(--text); font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+    }
+    .search-box input::placeholder { color: var(--muted); }
+    .search-box select {
+      background: var(--card);
+      border: none; border-left: 1px solid var(--border);
+      color: var(--muted); padding: 0 1rem;
+      cursor: pointer; outline: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .search-box button {
+      background: var(--accent); border: none;
+      padding: 0 1.5rem; cursor: pointer;
+      color: #fff; font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .search-box button:hover { background: #e04a28; }
+
+    /* CATEGORIES */
+    .categories {
+      padding: 1rem 2rem 3rem;
+      display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+    }
+    .cat-tag {
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.8rem; color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-tag:hover, .cat-tag.active {
+      border-color: var(--accent); color: var(--accent);
+      background: rgba(255,87,51,0.08);
+    }
+
+    /* LISTINGS */
+    .section { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 1.75rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 700;
+    }
+    .see-all { color: var(--accent); font-size: 0.85rem; text-decoration: none; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      animation: fadeUp 0.5s ease both;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,87,51,0.3);
+      box-shadow: 0 12px 40px rgba(255,87,51,0.1);
+    }
+
+    .card-img {
+      width: 100%; aspect-ratio: 4/3;
+      object-fit: cover; display: block;
+      background: var(--surface);
+      position: relative; overflow: hidden;
+    }
+    .card-img-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, var(--surface), var(--border));
+    }
+
+    .card-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--accent); color: #fff;
+      font-size: 0.7rem; font-weight: 700;
+      padding: 0.25rem 0.6rem; border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .card-badge.new { background: var(--green); color: #000; }
+    .card-badge.sold { background: var(--muted); }
+
+    .card-body { padding: 1rem; }
+    .card-title {
+      font-weight: 600; font-size: 0.95rem;
+      margin-bottom: 0.35rem; line-height: 1.3;
+    }
+    .card-location {
+      color: var(--muted); font-size: 0.78rem;
+      display: flex; align-items: center; gap: 0.3rem;
+      margin-bottom: 0.75rem;
+    }
+    .card-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--accent);
+    }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .card-time { color: var(--muted); font-size: 0.75rem; }
+    .fav-btn {
+      background: none; border: none;
+      color: var(--muted); cursor: pointer;
+      font-size: 1.1rem; transition: color 0.2s;
+    }
+    .fav-btn:hover { color: var(--accent); }
+    .fav-btn.active { color: var(--accent); }
+
+    /* POST AD BANNER */
+    .post-banner {
+      max-width: 1200px; margin: 0 auto 2rem;
+      padding: 0 2rem;
+    }
+    .banner-inner {
+      background: linear-gradient(135deg, #1a1a24, #1f1020);
+      border: 1px solid rgba(255,87,51,0.2);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      position: relative; overflow: hidden;
+    }
+    .banner-inner::after {
+      content: '📦';
+      position: absolute; right: 2rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 5rem; opacity: 0.08;
+    }
+    .banner-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem; font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .banner-sub { color: var(--muted); font-size: 0.9rem; }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%; max-width: 480px;
+      animation: fadeUp 0.3s ease;
+    }
+    .modal h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem; font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    label {
+      display: block; font-size: 0.83rem;
+      color: var(--muted); margin-bottom: 0.4rem;
+    }
+    input[type=text], input[type=number], input[type=email],
+    textarea, select.form-select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select.form-select:focus {
+      border-color: var(--accent);
+    }
+    textarea { resize: vertical; min-height: 90px; }
+    .modal-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .close-btn {
+      background: none; border: none;
+      color: var(--muted); font-size: 1.2rem;
+      cursor: pointer; margin-left: auto; display: block;
+      margin-bottom: 0.5rem;
+    }
+    .close-btn:hover { color: var(--text); }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: var(--card);
+      border: 1px solid var(--green);
+      border-radius: 10px;
+      padding: 0.75rem 1.25rem;
+      color: var(--text); font-size: 0.9rem;
+      z-index: 9999;
+      transform: translateY(100px); opacity: 0;
+      transition: all 0.3s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center; padding: 2rem;
+      color: var(--muted); font-size: 0.8rem;
+      margin-top: 4rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero { padding: 3rem 1rem 2rem; }
+      h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Bazar<span>AZ</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Elanlar</a></li>
+    <li><a href="#">Kateqoriyalar</a></li>
+    <li><a href="#">Necə işləyir?</a></li>
+    <li><a href="#">Haqqımızda</a></li>
+  </ul>
+  <div class="nav-btns">
+    <button class="btn btn-ghost" onclick="openModal('login')">Giriş</button>
+    <button class="btn btn-primary" onclick="openModal('post')">+ Elan ver</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Azərbaycanın ən böyük bazarı</div>
+  <h1>Hər şeyi <em>Al</em>, hər şeyi <em>Sat</em></h1>
+  <p>Minlərlə elan arasından axtardığını tap və ya öz əşyalarını satmağa başla — pulsuz, sürətli, güvənli.</p>
+  <div class="hero-cta">
+    <button class="btn btn-primary btn-lg" onclick="openModal('post')">🚀 Elan ver</button>
+    <button class="btn btn-ghost btn-lg" onclick="scrollToListings()">Elanlara bax</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">12<span>K+</span></div>
+      <div class="stat-label">Aktiv Elan</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8<span>K+</span></div>
+      <div class="stat-label">İstifadəçi</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Məmnun alıcı</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Nə axtarırsın? (Məs: iPhone, velosiped, ev...)" />
+    <select>
+      <option>Hamısı</option>
+      <option>Elektronika</option>
+      <option>Nəqliyyat</option>
+      <option>Daşınmaz Əmlak</option>
+      <option>Geyim</option>
+      <option>Məişət</option>
+      <option>Digər</option>
+    </select>
+    <button onclick="handleSearch()">🔍</button>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories">
+  <div class="cat-tag active" onclick="filterCat(this, 'all')">Hamısı</div>
+  <div class="cat-tag" onclick="filterCat(this, 'Elektronika')">📱 Elektronika</div>
+  <div class="cat-tag" onclick="filterCat(this, 'Nəqliyyat')">🚗 Nəqliyyat</div>
+  <div class="cat-tag" onclick="filterCat(this, 'Əmlak')">🏠 Əmlak</div>
+  <div class="cat-tag" onclick="filterCat(this, 'Geyim')">👗 Geyim</div>
+  <div class="cat-tag" onclick="filterCat(this, 'Məişət')">🏺 Məişət</div>
+  <div class="cat-tag" onclick="filterCat(this, 'İdman')">⚽ İdman</div>
+</div>
+
+<!-- LISTINGS -->
+<div class="section" id="listings">
+  <div class="section-header">
+    <div class="section-title">Son Elanlar</div>
+    <a href="#" class="see-all">Hamısını gör →</a>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- POST BANNER -->
+<div class="post-banner">
+  <div class="banner-inner">
+    <div>
+      <div class="banner-title">Satmaq istəyirsən?</div>
+      <div class="banner-sub">Elanını yerləşdir, milyonlara çat. Tamamilə pulsuz.</div>
+    </div>
+    <button class="btn btn-primary btn-lg" onclick="openModal('post')">Elan ver →</button>
+  </div>
+</div>
+
+<!-- MODAL: Post Ad -->
+<div class="modal-overlay" id="postModal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal('post')">✕</button>
+    <h2>Yeni Elan</h2>
+    <div class="form-group">
+      <label>Başlıq *</label>
+      <input type="text" id="adTitle" placeholder="Məs: iPhone 14 Pro Max 256GB" />
+    </div>
+    <div class="form-group">
+      <label>Kateqoriya *</label>
+      <select class="form-select" id="adCat">
+        <option>Elektronika</option>
+        <option>Nəqliyyat</option>
+        <option>Əmlak</option>
+        <option>Geyim</option>
+        <option>Məişət</option>
+        <option>İdman</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Qiymət (₼) *</label>
+      <input type="number" id="adPrice" placeholder="0.00" min="0" />
+    </div>
+    <div class="form-group">
+      <label>Şəhər</label>
+      <input type="text" id="adCity" placeholder="Bakı" />
+    </div>
+    <div class="form-group">
+      <label>Təsvir</label>
+      <textarea id="adDesc" placeholder="Malın vəziyyəti, xüsusiyyətləri..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('post')">Ləğv et</button>
+      <button class="btn btn-primary" style="flex:2" onclick="submitAd()">Elanı yerləşdir ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Login -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal('login')">✕</button>
+    <h2>Hesaba giriş</h2>
+    <div class="form-group">
+      <label>E-poçt</label>
+      <input type="email" placeholder="siz@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Şifrə</label>
+      <input type="text" placeholder="••••••••" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('login')">Ləğv et</button>
+      <button class="btn btn-primary" style="flex:2" onclick="fakeLogin()">Daxil ol</button>
+    </div>
+    <p style="text-align:center;margin-top:1rem;font-size:0.8rem;color:var(--muted)">Hesabın yoxdur? <a href="#" style="color:var(--accent)">Qeydiyyat</a></p>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Elan uğurla yerləşdirildi!</div>
+
+<footer>
+  <p>© 2024 BazarAZ — Azərbaycanda alış-satışın ən asan yolu</p>
+  <p style="margin-top:0.5rem">
+    <a href="#">GitHub</a> · <a href="#">Şərtlər</a> · <a href="#">Gizlilik</a>
+  </p>
+</footer>
+
+<script>
+  const EMOJIS = {
+    'Elektronika': ['📱','💻','🎧','📷','🖥️','⌚'],
+    'Nəqliyyat':   ['🚗','🏍️','🚙','🚕','🚌'],
+    'Əmlak':       ['🏠','🏢','🏡','🏗️'],
+    'Geyim':       ['👗','👟','🧥','👜','🎒'],
+    'Məişət':      ['🪑','🛋️','🏺','🍳','🪞'],
+    'İdman':       ['⚽','🎾','🏋️','🚴','🏊']
+  };
+
+  const SEED = [
+    { title: 'iPhone 14 Pro Max 256GB', cat: 'Elektronika', price: 1850, city: 'Bakı', badge: 'yeni', time: '5 dəq əvvəl' },
+    { title: 'Toyota Camry 2020', cat: 'Nəqliyyat', price: 29500, city: 'Gəncə', badge: null, time: '15 dəq əvvəl' },
+    { title: 'Samsung Galaxy S23 Ultra', cat: 'Elektronika', price: 1400, city: 'Bakı', badge: 'endirim', time: '1 saat əvvəl' },
+    { title: '3 otaqlı mənzil, İnşaatçılar', cat: 'Əmlak', price: 85000, city: 'Bakı', badge: null, time: '2 saat əvvəl' },
+    { title: 'Dəri gödəkçə, L beden', cat: 'Geyim', price: 120, city: 'Sumqayıt', badge: null, time: '3 saat əvvəl' },
+    { title: 'Futbol topu Adidas', cat: 'İdman', price: 45, city: 'Lənkəran', badge: 'yeni', time: '5 saat əvvəl' },
+    { title: 'MacBook Pro M2 512GB', cat: 'Elektronika', price: 2600, city: 'Bakı', badge: null, time: '6 saat əvvəl' },
+    { title: 'Yumşaq künc divan', cat: 'Məişət', price: 350, city: 'Bakı', badge: null, time: '8 saat əvvəl' },
+  ];
+
+  let listings = [...SEED];
+  let favs = new Set();
+  let currentCat = 'all';
+
+  function randEmoji(cat) {
+    const arr = EMOJIS[cat] || ['📦'];
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function formatPrice(p) {
+    return p >= 1000 ? (p/1000).toFixed(p%1000===0?0:1)+'K ₼' : p+' ₼';
+  }
+
+  function renderGrid(data) {
+    const grid = document.getElementById('grid');
+    if (!data.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted)">Elan tapılmadı 😔</div>`;
+      return;
+    }
+    grid.innerHTML = data.map((item, i) => {
+      const emoji = randEmoji(item.cat);
+      const badgeHtml = item.badge
+        ? `<div class="card-badge ${item.badge==='yeni'?'new':''}">${item.badge}</div>`
+        : '';
+      return `
+        <div class="card" style="animation-delay:${i*0.07}s" onclick="viewItem(${i})">
+          <div style="position:relative">
+            <div class="card-img-placeholder">${emoji}</div>
+            ${badgeHtml}
+          </div>
+          <div class="card-body">
+            <div class="card-title">${item.title}</div>
+            <div class="card-location">📍 ${item.city} · ${item.cat}</div>
+            <div class="card-price">${formatPrice(item.price)}</div>
+          </div>
+          <div class="card-footer">
+            <span class="card-time">${item.time}</span>
+            <button class="fav-btn ${favs.has(i)?'active':''}" onclick="toggleFav(event,${i})">
+              ${favs.has(i)?'❤️':'🤍'}
+            </button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function filterCat(el, cat) {
+    document.querySelectorAll('.cat-tag').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    currentCat = cat;
+    applyFilters();
+  }
+
+  function applyFilters() {
+    let data = listings;
+    if (currentCat !== 'all') data = data.filter(d => d.cat === currentCat);
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    if (q) data = data.filter(d => d.title.toLowerCase().includes(q));
+    renderGrid(data);
+  }
+
+  function handleSearch() { applyFilters(); }
+
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') applyFilters();
+  });
+
+  function toggleFav(e, i) {
+    e.stopPropagation();
+    if (favs.has(i)) favs.delete(i); else favs.add(i);
+    applyFilters();
+  }
+
+  function viewItem(i) {
+    const item = listings[i];
+    alert(`📦 ${item.title}\n💰 ${formatPrice(item.price)}\n📍 ${item.city}\n🏷️ ${item.cat}\n\n✅ Satıcı ilə əlaqə saxlamaq üçün qeydiyyatdan keçin.`);
+  }
+
+  function openModal(type) {
+    document.getElementById(type+'Modal').classList.add('open');
+  }
+  function closeModal(type) {
+    document.getElementById(type+'Modal').classList.remove('open');
+  }
+
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+  });
+
+  function submitAd() {
+    const title = document.getElementById('adTitle').value.trim();
+    const price = parseFloat(document.getElementById('adPrice').value);
+    const cat   = document.getElementById('adCat').value;
+    const city  = document.getElementById('adCity').value.trim() || 'Bakı';
+
+    if (!title || !price) {
+      alert('Zəhmət olmasa başlıq və qiymət daxil edin.');
+      return;
+    }
+    listings.unshift({ title, cat, price, city, badge: 'yeni', time: 'İndi' });
+    closeModal('post');
+    currentCat = 'all';
+    document.querySelectorAll('.cat-tag').forEach((t,i) => t.classList.toggle('active', i===0));
+    applyFilters();
+    showToast('✅ Elan uğurla yerləşdirildi!');
+    ['adTitle','adPrice','adDesc','adCity'].forEach(id => document.getElementById(id).value = '');
+  }
+
+  function fakeLogin() {
+    closeModal('login');
+    showToast('👋 Xoş gəldiniz!');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function scrollToListings() {
+    document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  renderGrid(listings);
+</script>
+</body>
+</html>
